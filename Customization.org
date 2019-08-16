@@ -1,0 +1,50 @@
+There are several variables available to customize `sensetion.` to your liking.
+
+
+- Sensetion Backend Port ::
+   Port used by backend server.
+
+
+- Sensetion Currently Annotated Colour ::
+   Colour to use in displaying tokens annotated in this batch.
+
+- Sensetion Currently Annotated Unsure Colour ::
+   Colour to use in displaying tokens annotated in this batch, Hide
+   with low confidence.
+
+- Sensetion Elasticsearch Path ::
+   Path to elasticsearch executable.
+
+- Sensetion End Session Hook ::
+   Functions run when annotation buffer is closed.
+
+- Sensetion Glob Mark Colour ::
+   Colour to use in mark of tokens to glob.
+
+- Sensetion Identify Sentence ::
+   When t shows a tuple before each sentence in target mode with Hide
+     the doc-id and sent-id.
+
+- Sensetion Mode Line ::
+   Modeline customization for ‘sensetion-mode’.
+
+- Sensetion Output Buffer Name ::
+   Buffer name where sensetion results are displayed.
+
+- Sensetion Previously Annotated Colour ::
+   Colour to display the tokens which have been previously Hide
+   annotated.
+
+- Sensetion Previously Annotated Unsure Colour ::
+   Colour to display the tokens which have been previously Hide
+   annotated with low confidence.
+
+- Sensetion Restrict Lemmas ::
+   When yes restrict the user to add only lemmas that is part of Hide
+   wordnet to a token or a glob.
+
+- Sensetion Sense Menu Show Synset Id ::
+   Show synset id in sense menu during annotation.
+
+- Sensetion Unnanotated Colour ::
+   Colour to display the selected tokens in.
