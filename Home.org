@@ -1,3 +1,2 @@
-* sensetion.el
 Welcome to the sensetion.el wiki!
 
