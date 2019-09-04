@@ -1,9 +1,9 @@
-There are several variables available to customize =sensetion= to your liking.
+There are several variables available to customize =sensetion= to your liking. 
+You can see and customize them all by calling =M-x customize-group RET sensetion=.
 
 
 - Sensetion Backend Port ::
-   Port used by backend server.
-
+   Port used by backend server (only used by elasticsearch backend).
 
 - Sensetion Currently Annotated Colour ::
    Colour to use in displaying tokens annotated in this batch.
