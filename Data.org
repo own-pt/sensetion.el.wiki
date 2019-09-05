@@ -2,10 +2,6 @@
 
 To produce the =synsets.json= you can use the [[https://github.com/own-pt/mill][mill]] export command.
 
-*** Data description
-
-TODO
-
 * Corpus data
 
 You can produce data to be used by this annotation interface using a Python script; see =utils/README=. 
