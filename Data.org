@@ -1,17 +1,24 @@
 * WN data
 
-To produce the =synsets.json= you can use the [[https://github.com/own-pt/mill][mill]] export command.
+To produce the =synsets.json= you must install and use the [[https://github.com/own-pt/mill][mill]] export
+command.
 
 * Corpus data
 
-You can produce data to be used by this annotation interface using a Python script; see =utils/README=. 
+You can produce data to be used by this annotation interface using a
+Python script; see =utils/README=.
 
-*** Data description
+** Data description
 TODO
 
-*** Convert glosstag from old plist format to JSON format
+** Convert glosstag from old plist format to JSON format
 
-The following script should do the job [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][plist->json.lisp]]. The third argument of the main function controls in what backend the data will be used, the possible values are =es= or =mongo=.
+This section is only relevant if you want to generate data from the
+glosstag corpus. You'll need a sbcl and quicklisp installed.
+
+The following script should do the job [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][plist->json.lisp]]. The third
+argument of the main function controls in what backend the data will
+be used, the possible values are =es= or =mongo=.
 
 Example:
 
