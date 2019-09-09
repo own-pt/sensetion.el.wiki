@@ -37,7 +37,7 @@ backend. We recommend picking Mongo unless you have a reason not to.
 
 ** Using MongoDB as backend
 First, ensure that [[https://docs.mongodb.com/manual/reference/program/mongod/#bin.mongod][mongod]] and [[https://docs.mongodb.com/manual/reference/program/mongo/#bin.mongo][mongo]] are installed and =mongod= is
-running. The variable =sensetion-backend= sets ='mongo= as the default
+running. The variable =sensetion-backend= sets =`mongo= as the default
 backend; if you have ever changed its value you might have set it back
 to use Mongo (see [[Customization]] page in this wiki).
 
