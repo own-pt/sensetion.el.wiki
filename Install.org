@@ -1,7 +1,7 @@
 * Dependencies
 
 - (mandatory) emacs >26
-- one of the backends (see Backends below)
+- (mandatory) one of the backends (see Backends below)
 - (optional) python 3 and some libraries (see =utils/requirements.txt=) -- if you want to generate corpus data yourself (you might want to use data sent to you by someone else though)
 
 
