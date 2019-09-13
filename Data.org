@@ -3,7 +3,7 @@
 To produce the WordNet data you will need to install [[https://github.com/own-pt/mill][mill]] and [[https://stedolan.github.io/jq/][jq]]. Use =mill='s export command (see =mill --help=) and then run the following =jq= script on the output file:
 
 ```sh
-jq '{lexname: .id|.[1], pos: .id|.[0], keys: .wordsenses|map(.senseKey), terms: .wordsenses|map(.lexicalForm), definition: .definition, examples: .examples}' out.json > wn.json
+jq -c '{lexname: .id|.[1], pos: .id|.[0], keys: .wordsenses|map(.senseKey), terms: .wordsenses|map(.lexicalForm), definition: .definition, examples: .examples}' out.json > wn.json
 ```
 
 * Corpus data
