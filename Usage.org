@@ -1,0 +1,28 @@
+* How to
+You start sensetion up by calling =M-x sensetion=.
+
+* Projects
+To use sensetion, you must first define a project.
+
+A project is defined by:
+#+BEGIN_EXAMPLE
+`name'
+     The name of the project.
+
+`backend'
+     The database backend used by this project.
+
+`output-buffer-name' (optional, default: sensetion)
+     The buffer name where sensetion results are displayed.
+
+`display-meta-data-fn' (optional)
+     Function used to display meta data during target mode. When
+     not defined nothing is displayed.
+
+`restrict-lemmas' (optional, default: t)
+     When non-nil restrict the user to add only lemmas that is part of
+     wordnet to a token or a glob.
+#+END_EXAMPLE
+
+You can find project templates in the example =.emacs.d/init.el= file
+of this repository.

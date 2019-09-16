@@ -1,12 +1,10 @@
 * Dependencies
-
 - (mandatory) emacs >26
 - (mandatory) one of the backends (see Backends below)
 - (optional) python 3 and some libraries (see =utils/requirements.txt=) -- if you want to generate corpus data yourself (you might want to use data sent to you by someone else though)
 
 
 * Emacs beginner installation
-
 - Download and install emacs -- instructions [[https://www.gnu.org/software/emacs/][here]].
 - Clone this repository ([[https://help.github.com/en/articles/cloning-a-repository][how-to]]) to your home directory ; If you don't
   know what your home directory is, you can run

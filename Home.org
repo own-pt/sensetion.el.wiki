@@ -1,2 +1,7 @@
 Welcome to the sensetion.el wiki!
 
+To start using sensetion, first install it (see [[Install]] page), then
+generate some data to annotate (see [[Data]] page, or have someone send
+you some data). Then see the [[Usage]] page for instructions on how to use
+it.
+
