@@ -10,8 +10,8 @@
 - Download and install emacs -- instructions [[https://www.gnu.org/software/emacs/][here]].
 - Clone this repository ([[https://help.github.com/en/articles/cloning-a-repository][how-to]]) to your home directory ; If you don't
   know what your home directory is, you can run
-  : emacs --batch --eval '(print (expand-file-name "~/"))' --kill
-  in your terminal; the resulting path is your home directory.
+  : M-x eval-expression RET (expand-file-name "~/")
+  in your Emacs (see [[https://www.gnu.org/software/emacs/manual/html_node/efaq/Basic-keys.html][Emacs key notation]] if in doubt); the resulting path is your home directory.
 - Copy the file =.emacs.d/init.el= in this repository to an =.emacs.d=
   directory in your home directory (if it doesn't exist yet, create
   it).
