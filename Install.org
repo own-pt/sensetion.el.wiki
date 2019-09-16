@@ -37,18 +37,16 @@ backend. We recommend picking Mongo unless you have a reason not to.
 
 ** Using MongoDB as backend
 First, ensure that [[https://docs.mongodb.com/manual/reference/program/mongod/#bin.mongod][mongod]] and [[https://docs.mongodb.com/manual/reference/program/mongo/#bin.mongo][mongo]] are installed and =mongod= is
-running. The variable =sensetion-backend= sets =`mongo= as the default
-backend; if you have ever changed its value you might have set it back
-to use Mongo (see [[Customization]] page in this wiki).
+running.
 
 You can use the =utils/inject-mongodb.py= to add data to MongoDB. See
 the [[Data]] page to see how to generate the data to be used by this
 annotation interface.
 
+
 ** Using Elasticsearch as backend
 First, ensure that Elasticsearch is installed and it is running, if
-not [[https://www.elastic.co/downloads/elasticsearch][install]]. Then set the =sensetion-backend= custom variable to use
-Elasticsearh as backend (see [[Customization]] page in this wiki).
+not [[https://www.elastic.co/downloads/elasticsearch][install]].
 
 You can use the =es.restclient= in the root directory to add data to
 Elasticsearch. See the [[Data]] page to see how to generate the data to be
