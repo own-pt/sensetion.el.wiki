@@ -1,6 +1,7 @@
 * How to
 You start sensetion up by calling =M-x sensetion=.
 
+
 * Projects
 To use sensetion, you must first define a project.
 

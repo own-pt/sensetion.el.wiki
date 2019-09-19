@@ -10,7 +10,6 @@ jq -c '{_id: .wordsenses|.[0]|.senseKey, lexname: .id|.[1], pos: .id|.[0], keys:
 
 
 * Corpus data
-
 Please create and enter a python virtual environment ([[See https://uoa-eresearch.github.io/eresearch-cookbook/recipe/2014/11/26/python-virtual-env/][instructions]])
 and run:
 
@@ -63,25 +62,31 @@ Insert Wordnet and corpus data (prepared by =enrich.py=) to be used by
 python3 inject-mongodb.py --help
 #+END_SRC
 
+This script sets the database and collection names that are used by
+MongoDB. If you have more than one project, you must use different
+database or collection names.
+
+
+** Backup
+You can backup the data from the MongoDB database using
+: mongoexport --db [database-name] --collection [collection-name] --out out.json
+from the shell, assuming =mongod= is running.
 
 ** Data description
 TODO
 
 
 ** Convert glosstag from old plist format to JSON format
-
 This section is only relevant if you want to generate data from the
-glosstag corpus. You'll need a sbcl and quicklisp installed.
+glosstag corpus. You'll need [[http://www.sbcl.org/][SBCL]] and [[https://www.quicklisp.org/][quicklisp]] installed.
 
-The following script should do the job [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][plist->json.lisp]]. The third
-argument of the main function controls in what backend the data will
-be used, the possible values are =es= or =mongo=.
+This [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][script]] performs the conversion.
 
 Example:
 
 #+begin_example lisp
 CL-USER> (load "plist->json.lisp")
 
-CL-USER> (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json" 'mongo)
+CL-USER> (time (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json"))
 NIL
 #+end_example
