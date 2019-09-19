@@ -33,14 +33,18 @@ python3 touch.py --help
 you'll need to have a configuration file for the REPP tokenizer; there
 is one at =pet/repp.set= at http://svn.delph-in.net/erg/trunk.
 
-This step only performs tokenization; you should run the =enrich.py=
-script on its output too.
+This script performs:
+- tokenization;
+- identification (adds a =doc_id= corresponding to the filename and a
+  =sent_id= corresponding to the sentence number)
+
+You should run the =enrich.py= script on the output of =touch.py=.
 
 
 *** enrich.py
 The corpus prepared by =touch.py= is not sufficient by itself. This
-script adds lemmatization and automatic sense-tagging (for unambiguous
-words), and may do more in the future.
+script adds all lemma candidates and automatic sense-tagging (for
+unambiguous words), and may do more in the future.
 
 You'll need to [[https://www.nltk.org/data.html][download wordnet data from NLTK]] in order to run this
 script.
