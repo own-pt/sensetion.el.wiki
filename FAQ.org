@@ -1,0 +1,11 @@
+* FAQ -- Frequently Asked Questions
+** How can I copy and paste annotation text without super/subscripts?
+You can assign the function =org-copy-visible= to your copying command
+key in the annotation buffers by doing something analogous to the
+following minimal sensetion =use-package= declaration:
+#+BEGIN_SRC elisp
+  (use-package sensetion
+     :commands sensetion
+     :bind (:map sensetion-mode-map
+		 ("M-w" . org-copy-visible))
+#+END_SRC
