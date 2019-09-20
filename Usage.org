@@ -48,8 +48,8 @@ completion possibilities, like =rock, rocambole, roccela=.
 
 Colors differentiate a token's status as unnanotated, annotated, just
 annotated, or not annotatable. These colors are customizable by the
-user (try =M-x customize-group RET sensetion=). For annotated tokens,
-dark colours indicate confidence in the annotation.
+user (see the Customization section). For annotated tokens, dark
+colours indicate confidence in the annotation.
 
 You can navigate through annotatable tokens with =<= and =>=.
 
@@ -81,4 +81,30 @@ in any token of the collocation. To glob tokens, you mark them with
 token by mistake, you can unmark tokens by pressing =m= again. If you
 try to edit the lemma of a token part of collocation, you will be
 asked if you would like to edit the token itself or its collocation.
+
+
+* Customization
+Among others, =sensetion.el= allows the following customizations:
+
+- changing default buffer names ;
+- toggling display of word sense information such as lexicographer
+  file name it is defined in ;
+- changing token status colours ;
+- displaying (or not) sentence ids
+
+A complete and up-to-date list of these can be found by running =M-x
+customize-group RET sensetion=.
+
+These customizations can be performed:
+
+- using the emacs graphical customization system: just run =M-x
+  customize-group RET sensetion= and all options should be there, with
+  accompanying documentation; do not forget to save your changes
+  (*recommended way, specially for beginners*)
+
+- using =use-package= or similar libraries (*recommended for advanced
+  use*)
+
+- manually, by setting the variables to the desired variables using
+  =setq= or =setf= (*not recommended*)
 
