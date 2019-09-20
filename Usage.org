@@ -1,4 +1,3 @@
-* How to
 You start sensetion up by calling =M-x sensetion=.
 
 
@@ -27,3 +26,59 @@ A project is defined by:
 
 You can find project templates in the example =.emacs.d/init.el= file
 of this repository.
+
+If you have more than one annotation project and if you haven't
+selected a project yet, this will prompt you for one. You can call
+=sensetion-select-project= to change the current project. (**note**:
+If you change a project you must evaluate the changes and call this
+function again.)
+
+
+* Annotation
+You will then be asked for which annotation mode you would like to
+enter. A targeted annotation has the user select a lemma and
+(optionally) a PoS tag, and shows her all sentences which have tokens
+which might have tokens matching these. In sequential annotation the
+user selects a document by its ID, and all the sentences in that
+document are shown for annotation of any content word.
+
+You can press =TAB= in most prompts for completions. If entering a
+lemma, with current input =roc=, pressing =TAB= will show several
+completion possibilities, like =rock, rocambole, roccela=.
+
+Colors differentiate a token's status as unnanotated, annotated, just
+annotated, or not annotatable. These colors are customizable by the
+user (try =M-x customize-group RET sensetion=). For annotated tokens,
+dark colours indicate confidence in the annotation.
+
+You can navigate through annotatable tokens with =<= and =>=.
+
+If you wish to sense-tag a token, press =/= on it. You may select one
+or many senses -- or no sense at all -- by pressing the appropriate
+keyboard key. Senses which are already selected are prefixed by a plus
+sign (=+=); when satisfied, press enter/return. If you'd like to quit,
+press =q=; note that quitting does not undo or save anything (if you
+selected an option and then quit, its effects were already carried
+out). 
+
+You can see the number of tokens annotated so far and how many tokens
+still need to be annotated in the mode-line, next to the =sensetion=
+indicator.
+
+All editing actions are saved immediately in the backend. We recommend
+you dump the corpus data after an annotation session and skim through
+the changes you made.
+
+If you wish to change a token's lemma use =l=. If you wish to say a
+token is not annotatable (i.e., ignore it), use =i=. If you wish to
+say you are unsure about an annotation, use =?=.
+
+There is support for word collocations, such as phrasal verbs. The
+tokens part of a collocation are united by a key, which is shown in
+their bottom left corner. You can unglob a collocation by pressing =u=
+in any token of the collocation. To glob tokens, you mark them with
+=m= and finally press =g= to create the collocation. If you marked a
+token by mistake, you can unmark tokens by pressing =m= again. If you
+try to edit the lemma of a token part of collocation, you will be
+asked if you would like to edit the token itself or its collocation.
+

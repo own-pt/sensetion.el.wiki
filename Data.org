@@ -72,15 +72,17 @@ You can backup the data from the MongoDB database using
 : mongoexport --db [database-name] --collection [collection-name] --out out.json
 from the shell, assuming =mongod= is running.
 
+
 ** Data description
 TODO
 
 
-** Convert glosstag from old plist format to JSON format
+** Glosstag Corpus
 This section is only relevant if you want to generate data from the
 glosstag corpus. You'll need [[http://www.sbcl.org/][SBCL]] and [[https://www.quicklisp.org/][quicklisp]] installed.
 
-This [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][script]] performs the conversion.
+This [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][script]] performs the conversion from the plist format we
+previously used.
 
 Example:
 
@@ -90,3 +92,23 @@ CL-USER> (load "plist->json.lisp")
 CL-USER> (time (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json"))
 NIL
 #+end_example
+
+You can create a project for the glosstag corpus like so:
+#+BEGIN_SRC emacs-lisp
+  (sensetion-make-project
+   :name "glosstag"
+   :backend (sensetion-make-mongo
+	     :db "sensetion-glosstag"
+	     :synset-collection "synsets"
+	     :document-collection "documents")
+   :display-meta-data-fn (lambda (sent _)
+			   (let ((metas (sensetion--sent-meta sent)))
+			     (format "(%s) %s | "
+				     (map-elt metas 'pos nil #'eq)
+				     (propertize
+				      (string-join
+				       (mapcar #'cl-second
+					       (map-elt metas 'keys nil #'eq))
+				       ", ")
+				      'face 'bold)))))
+#+END_SRC
