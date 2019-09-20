@@ -16,8 +16,10 @@ A project is defined by:
      The buffer name where sensetion results are displayed.
 
 `display-meta-data-fn' (optional)
-     Function used to display meta data during target mode. When
-     not defined nothing is displayed.
+     Function used to display meta data during target mode.
+     Its two arguments are a `sensetion--sent' object and a boolean
+     value indicating if the current annotation mode is targeted.
+     When this function is not defined no metadata is displayed.
 
 `restrict-lemmas' (optional, default: t)
      When non-nil restrict the user to add only lemmas that is part of
@@ -29,8 +31,8 @@ of this repository.
 
 If you have more than one annotation project and if you haven't
 selected a project yet, this will prompt you for one. You can call
-=sensetion-select-project= to change the current project. (**note**:
-If you change a project you must evaluate the changes and call this
+=sensetion-select-project= to change the current project. (*note*: If
+you change a project you must evaluate the changes and call this
 function again.)
 
 
