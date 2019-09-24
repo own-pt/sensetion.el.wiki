@@ -81,8 +81,8 @@ TODO
 This section is only relevant if you want to generate data from the
 glosstag corpus. You'll need [[http://www.sbcl.org/][SBCL]] and [[https://www.quicklisp.org/][quicklisp]] installed.
 
-This [[https://gist.github.com/hmuniz/9ff455e150e76e5c21ab97aad467f1b0][script]] performs the conversion from the plist format we
-previously used.
+The script at =utils/convert-glosstag.lisp= performs the conversion
+from the plist format we previously used.
 
 Example:
 
