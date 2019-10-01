@@ -36,7 +36,7 @@
 
 =sensetion.el= uses [[https://docs.mongodb.com/manual/installation/#tutorial-installation][MongoDB]] as its database backend. 
 
-For MacOS, use https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/
+For MacOS, use [[https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/][install MongoDB on OS X].
 
 ** Using MongoDB as backend
 
