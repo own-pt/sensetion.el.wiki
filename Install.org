@@ -33,11 +33,16 @@
 
 
 * Backend
-=sensetion.el= uses [[https://docs.mongodb.com/manual/installation/#tutorial-installation][MongoDB]] as its database backend.
+
+=sensetion.el= uses [[https://docs.mongodb.com/manual/installation/#tutorial-installation][MongoDB]] as its database backend. 
+
+For MacOS, use https://docs.mongodb.com/manual/tutorial/install-mongodb-on-os-x/
 
 ** Using MongoDB as backend
+
 First, ensure that [[https://docs.mongodb.com/manual/reference/program/mongod/#bin.mongod][mongod]] and [[https://docs.mongodb.com/manual/reference/program/mongo/#bin.mongo][mongo]] are installed. When you start
 using =sensetion.el=, you must make sure that:
+
 - =mongod= is running;
 - =mongo= is available on your PATH variable:
   - to add =mongo= to your PATH on windows, follow these [[https://web.archive.org/web/20190311104439/https://docs.alfresco.com/4.2/tasks/fot-addpath.html][instructions]]
