@@ -70,9 +70,11 @@ This script sets the database and collection names that are used by
 MongoDB. If you have more than one project, you must use different
 database or collection names.
 
+```
 ==> quais são os valores default de nomes de coleções?
 ==> por que importacao dos synsets e corpus são feitas ao mesmo tempo? nao faz sentido para multi-corpus.
-
+==> como saber se importacao foi feita certa?
+```
 
 ** Backup
 You can backup the data from the MongoDB database using
