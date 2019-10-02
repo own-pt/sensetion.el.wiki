@@ -1,11 +1,11 @@
-
 * Data model
 
-```
-==> collections, projets ?
-==> schema collection of WN?
-==> schema collection of corpus?
-```
+=sensetion= annotation is done on projects. Each project has its own
+data collection, and may or may not share a Wordnet collection with
+another project. The data collection encompasses the documents that
+will be annotated, while the Wordnet provides the annotation
+ontology. See [[Usage]] for how to define a project.
+
 
 * WN data
 
@@ -34,7 +34,7 @@ detailed below. If you are only interested in inserting data into the
 backend, checkout =inject-mongodb.py=.
 
 
-** Scripts
+** Data scripts
 
 *** touch.py
 Prepare sentences for input to =sensetion.el=. Provide one or more
@@ -67,34 +67,6 @@ script.
 import nltk
 nltk.download('wordnet')
 #+end_src
-
-
-*** inject-mongodb.py
-Insert Wordnet and corpus data (prepared by =enrich.py=) to be used by
-=sensetion.el= into a MongoDB instance.
-
-#+BEGIN_SRC sh
-python3 inject-mongodb.py --help
-#+END_SRC
-
-This script sets the database and collection names that are used by
-MongoDB. If you have more than one project, you must use different
-database or collection names.
-
-```
-==> quais são os valores default de nomes de coleções?
-==> por que importacao dos synsets e corpus são feitas ao mesmo tempo? nao faz sentido para multi-corpus.
-==> como saber se importacao foi feita certa? mais verboso
-```
-
-** Backup
-You can backup the data from the MongoDB database using
-: mongoexport --db [database-name] --collection [collection-name] --out out.json
-from the shell, assuming =mongod= is running.
-
-
-** Data description
-TODO
 
 
 ** Glosstag Corpus
@@ -134,3 +106,33 @@ You can create a project for the glosstag corpus like so:
 				      'face 'bold)))))
      sensetion-project-list)
 #+END_SRC
+
+
+* Inserting data into the backend
+
+** inject-mongodb.py
+Insert Wordnet or corpus data to be used by =sensetion.el= into a
+MongoDB instance.
+
+#+BEGIN_SRC sh
+python3 inject-mongodb.py --help
+#+END_SRC
+
+This script sets the database and collection names that are used by
+MongoDB. By default all collections are installed in the same
+database, and different projects use different collection names for
+their data. You can use any name for databases or collections, as long
+as the projects are defined with proper names (see [[Usage]]).
+
+
+* Backup
+You can backup the data from the MongoDB database using
+: mongoexport --db [database-name] --collection [collection-name] --out out.json
+from the shell, assuming =mongod= is running. Recall that the default
+database name is =sensetion-database=.
+
+
+* Data description
+TODO
+
+
