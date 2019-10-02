@@ -104,7 +104,8 @@ NIL
 
 You can create a project for the glosstag corpus like so:
 #+BEGIN_SRC emacs-lisp
-  (sensetion-make-project
+  (push
+   (sensetion-make-project
    :name "glosstag"
    :backend (sensetion-make-mongo
 	     :db "sensetion-glosstag"
@@ -120,4 +121,5 @@ You can create a project for the glosstag corpus like so:
 					       (map-elt metas 'keys nil #'eq))
 				       ", ")
 				      'face 'bold)))))
+     sensetion-project-list)
 #+END_SRC
