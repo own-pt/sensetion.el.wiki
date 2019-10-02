@@ -17,9 +17,7 @@ To produce the WordNet data you will need to install [[https://github.com/own-pt
 jq -c '{_id: .wordsenses|.[0]|.senseKey, lexname: .id|.[1], pos: .id|.[0]|ascii_downcase, keys: .wordsenses|map(.senseKey), terms: .wordsenses|map(.lexicalForm), definition: .definition, examples: .examples}' out.json > wn.json
 #+END_SRC
 
-This ensures the output is in the correct format for =sensetion=. 
-
-==> Mas por que? é apenas um filtro da WN para ter no sensention apenas words, palavras ? por que nao ter apenas um formato JSON para WN? @bruno, falar com @henrique!
+This ensures the output is in the correct format for =sensetion=.
 
 You will have to inject this data into the backend, see below.
 
