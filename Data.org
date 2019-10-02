@@ -8,6 +8,8 @@ To produce the WordNet data you will need to install [[https://github.com/own-pt
 jq -c '{_id: .wordsenses|.[0]|.senseKey, lexname: .id|.[1], pos: .id|.[0]|ascii_downcase, keys: .wordsenses|map(.senseKey), terms: .wordsenses|map(.lexicalForm), definition: .definition, examples: .examples}' out.json > wn.json
 #+END_SRC
 
+==> Why? Where to put the data?
+
 
 * Corpus data
 
