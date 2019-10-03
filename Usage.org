@@ -26,8 +26,18 @@ A project is defined by:
      wordnet to a token or a glob.
 #+END_EXAMPLE
 
-You can find project templates in the example =.emacs.d/init.el= file
-of this repository.
+You can define a project like so:
+
+#+BEGIN_SRC elisp
+  (sensetion-make-project :name "project-name"
+			  :backend (sensetion-make-mongo
+				    :db "sensetion-database"
+				    :synset-collection "synsets"
+				    :document-collection "project-name-documents"))
+#+END_SRC
+
+See the configuration section below to see where to place this code
+snippet.
 
 If you have more than one annotation project and if you haven't
 selected a project yet, this will prompt you for one. You can call
@@ -35,8 +45,41 @@ selected a project yet, this will prompt you for one. You can call
 you change a project you must evaluate the changes and call this
 function again.)
 
+* Configuration
+
+A minimal configuration for =sensetion.el= is the following Emacs Lisp
+snippet:
+
+#+BEGIN_SRC elisp
+  (use-package sensetion
+    :commands sensetion
+    :load-path "~/sensetion.el/"
+    ;; this is the list of projects sensetion can annotate
+    :config (setq sensetion-project-list
+		  (list
+		   (sensetion-make-project
+		    :name "project-name"
+		    :backend (sensetion-make-mongo
+			      :db "sensetion-database"
+			      :synset-collection "synsets"
+			      :document-collection "project-name-documents")))))
+#+END_SRC
+
+This snippet is to be included in the bottom of your Emacs
+configuration file (the =.emacs.d/init.el= file mentioned in [[Install]]).
+
+If you are an advanced Emacs user, you can do many more customizations
+using the full power of [[https://github.com/jwiegley/use-package][use-package]]. If you are not an advanced user
+but would like some feature, just ask us how to do it (assuming it is
+possible :)
+
 
 * Annotation
+
+You start up =sensetion.el= by running =M-x sensetion= on Emacs. (If
+you don't know what =M-x= means, try clicking =Help>Emacs Tutorial= in
+the menu bar.)
+
 You will then be asked for which annotation mode you would like to
 enter. A targeted annotation has the user select a lemma and
 (optionally) a PoS tag, and shows her all sentences which have tokens

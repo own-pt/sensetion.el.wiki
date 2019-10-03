@@ -1,7 +1,7 @@
 * Dependencies
-- emacs >26
-- mongoDB >4.2
-- (optional) python 3 and some libraries (see
+- emacs >=26
+- mongoDB >=4.2
+- (optional) python >=3 and some libraries (see
   =utils/requirements.txt=), for generating corpus data yourself (you
   might want to use data sent to you by someone else, hence python's
   optionality)
@@ -16,7 +16,7 @@
 - Copy the file =.emacs.d/init.el= in this repository to an =.emacs.d=
   directory in your home directory (if it doesn't exist yet, create
   it).
-- Open emacs and call =M-x sensetion=.
+- See [[Usage]] for how to configure sensetion before use.
 
 
 * Manual installation
@@ -30,6 +30,7 @@
   using a Mac, you might also need the package =exec-path-from-shell=,
   available from MELPA.
 - Restart emacs (or reload or your init file).
+- See [[Usage]] for how to configure sensetion before use.
 
 
 * Backend
