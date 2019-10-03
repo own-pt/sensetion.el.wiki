@@ -1,10 +1,10 @@
 * Dependencies
 - emacs >26
 - mongoDB >4.2
-- python 3 and some libraries (see =utils/requirements.txt=), for:
-  - generating corpus data yourself (although you might want to use
-    data sent to you by someone else)
-  - inserting data on MongoDB
+- (optional) python 3 and some libraries (see
+  =utils/requirements.txt=), for generating corpus data yourself (you
+  might want to use data sent to you by someone else, hence python's
+  optionality)
 
 
 * Emacs beginner installation
@@ -53,7 +53,6 @@ using =sensetion.el=, you must make sure that:
     this is by restarting your computer, but restarting Emacs from a
     newly-spawned shell usually works.
 
-You can use the =utils/inject-mongodb.py= to add data to MongoDB. See
-the [[Data]] page to see how to generate the data to be used by this
-annotation interface.
+See the [[Data]] page to see how to generate data for and insert data in
+the backend.
 
