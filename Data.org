@@ -93,9 +93,9 @@ You can create a project for the glosstag corpus like so:
    (sensetion-make-project
    :name "glosstag"
    :backend (sensetion-make-mongo
-	     :db "sensetion-glosstag"
+	     :db "sensetion-database"
 	     :synset-collection "synsets"
-	     :document-collection "documents")
+	     :document-collection "glosstag-documents")
    :display-meta-data-fn (lambda (sent _)
 			   (let ((metas (sensetion--sent-meta sent)))
 			     (format "(%s) %s | "
