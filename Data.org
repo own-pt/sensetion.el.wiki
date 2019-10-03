@@ -72,6 +72,7 @@ nltk.download('wordnet')
 
 
 ** Glosstag Corpus
+
 This section is only relevant if you want to generate data from the
 glosstag corpus. You'll need [[http://www.sbcl.org/][SBCL]] and [[https://www.quicklisp.org/][quicklisp]] installed.
 
@@ -83,7 +84,7 @@ Example:
 #+begin_example lisp
 CL-USER> (load "utils/convert-glosstag.lisp")
 
-CL-USER> (time (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json"))
+CL-USER> (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json")
 NIL
 #+end_example
 
