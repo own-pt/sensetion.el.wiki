@@ -81,7 +81,7 @@ from the plist format we previously used.
 Example:
 
 #+begin_example lisp
-CL-USER> (load "plist->json.lisp")
+CL-USER> (load "utils/convert-glosstag.lisp")
 
 CL-USER> (time (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json"))
 NIL
