@@ -1,4 +1,5 @@
 * FAQ -- Frequently Asked Questions
+
 ** How can I copy and paste annotation text without super/subscripts?
 You can assign the function =org-copy-visible= to your copying command
 key in the annotation buffers by doing something analogous to the
@@ -9,3 +10,21 @@ following minimal sensetion =use-package= declaration:
      :bind (:map sensetion-mode-map
 		 ("M-w" . org-copy-visible))
 #+END_SRC
+
+
+** How can I make sensetion faster?
+Creating a new annotation buffer with a sizeable number of sentences
+in a big corpus takes a few seconds. You can try to do two things to
+improve this:
+
+- set the emacs variable =gc-cons-threshold= to a higher value, add
+  the following to your init file:
+  : (setf gc-cons-threshold 60000000)
+  (tweak the value as you like)
+- bytecompile =sensetion= -- see this [[https://emacs.stackexchange.com/questions/35923/how-do-you-recompile-an-el-source-file-and-make-it-active-in-my-current-session][SO question]] for how to do it and
+  a few pitfalls (we don't recommend this, since it can break updates
+  if you are not careful)
+
+If none of that helps and something is bothering you, open an issue
+describing the problem.
+
