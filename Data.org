@@ -93,9 +93,9 @@ You can create a project for the glosstag corpus like so:
   (sensetion-make-project
    :name "glosstag"
    :backend (sensetion-make-mongo
-	     :db "sensetion-database"
+	     :db "sensetion"
 	     :synset-collection "synsets"
-	     :document-collection "glosstag-documents")
+	     :document-collection "glosstag")
    :display-meta-data-fn (lambda (sent _)
 			   (let ((metas (sensetion--sent-meta sent)))
 			     (format "(%s) %s | "
@@ -114,27 +114,36 @@ You can create a project for the glosstag corpus like so:
 
 To insert Wordnet or corpus data to be used by =sensetion.el= into a
 MongoDB instance, you can use =mongoimport=, which should have been
-installed along with the mongo distribution.
+installed along with the mongo distribution. MongoDB offers validation
+of inserted documents, and we provide a schema at
+=utils/mongo-document-schema.js= for the document collection. To use
+it, please run
+: mongo <DATABASE-NAME> --eval 'var collection = "<COLLECTION-NAME>"' utils/mongo-document-schema.js
+Note that this is meant only for document collections; don't try to
+run this command for a WordNet synset collection.
 
 You can check =mongoimport --help= or its [[https://docs.mongodb.com/manual/reference/program/mongoimport/][reference]] for in-depth
 options, but basic usage is:
 
 #+BEGIN_SRC sh
-mongoimport --drop --db=<DATABASE-NAME> --collection=<COLLECTION-NAME> --file=<INPUT-FILE>
+mongoimport --db=<DATABASE-NAME> --collection=<COLLECTION-NAME> --file=<INPUT-FILE>
 #+END_SRC
 
-The =--drop= flag drops all the documents at the specified
-database-collection before inserting the documents from the file there
-(you can omit it if that's not what you want). You can use any name
-for databases or collections, as long as the projects are defined with
-proper names (see [[Usage]]). We recommend you use the same database for
-all your projects (unless you have a lot of projects), and different
-collections for different projects or wordnet versions, like in the
-example below:
+You can add the =--drop= flag to drop the collection before inserting
+all the documents at the specified database-collection, but note that
+this will drop the document schema too; if you'd like to preserve the
+schema, you should first drop the database-collection (using and empty
+file as argument, for instance), and then running the commands above.
+
+You can use any name for databases or collections, as long as the
+projects are defined with proper names (see [[Usage]]). We recommend you
+use the same database for all your projects (unless you have a lot of
+projects), and different collections for different projects or wordnet
+versions, like in the example below:
 
 #+BEGIN_SRC sh
-mongoimport --drop --db=sensetion-database --collection=wordnet30 --file=wordnet30.json
-mongoimport --drop --db=sensetion-database --collection=glosstag --file=glosstag.json
+mongoimport --drop --db=sensetion --collection=wordnet30 --file=wordnet30.json
+mongoimport --db=sensetion --collection=glosstag --file=glosstag.json
 #+END_SRC
 
 

@@ -1,3 +1,13 @@
+* Emacs lisp
+
+- You probably want to use the [[https://github.com/Malabarba/Nameless][nameless package]] -- or else the names
+  will be enormous and every line of code will exceed reasonable
+  length.
+- Follow the Emacs Lisp [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Coding-Conventions.html][conventions]]; use flymake or flycheck modes to
+  warn you of problems. Document every public function -- but it would
+  be nice to document *every* function too.
+
+
 * Adding a new backend
 
 That consists of implementation for the generic functions:

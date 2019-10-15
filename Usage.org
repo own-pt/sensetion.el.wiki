@@ -29,11 +29,11 @@ A project is defined by:
 You can define a project like so:
 
 #+BEGIN_SRC elisp
-  (sensetion-make-project :name "project-name"
+  (sensetion-make-project :name "<PROJECT-NAME>"
 			  :backend (sensetion-make-mongo
-				    :db "sensetion-database"
+				    :db "sensetion"
 				    :synset-collection "synsets"
-				    :document-collection "project-name-documents"))
+				    :document-collection "<PROJECT-NAME>"))
 #+END_SRC
 
 See the configuration section below to see where to place this code
@@ -44,6 +44,7 @@ selected a project yet, this will prompt you for one. You can call
 =sensetion-select-project= to change the current project. (*note*: If
 you change a project you must evaluate the changes and call this
 function again.)
+
 
 * Configuration
 
@@ -58,11 +59,11 @@ snippet:
     :config (setq sensetion-project-list
 		  (list
 		   (sensetion-make-project
-		    :name "project-name"
+		    :name "<PROJECT-NAME>"
 		    :backend (sensetion-make-mongo
-			      :db "sensetion-database"
+			      :db "sensetion"
 			      :synset-collection "synsets"
-			      :document-collection "project-name-documents")))))
+			      :document-collection "<PROJECT-NAME>")))))
 #+END_SRC
 
 This snippet is to be included in the bottom of your Emacs
