@@ -84,7 +84,7 @@ Example:
 #+begin_example lisp
 CL-USER> (load "utils/convert-glosstag.lisp")
 
-CL-USER> (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/glosstag.json")
+CL-USER> (main (directory "~/glosstag/data/*.plist") "~/sensetion.el/data/mongo/corpus.json")
 NIL
 #+end_example
 
@@ -107,6 +107,13 @@ You can create a project for the glosstag corpus like so:
 				      'face 'bold)))))
 #+END_SRC
 
+*** dictionary
+
+Dictionary can be generated from the `corpus.json`:
+
+```sh
+cat glosstag.json | jq -c '{_id: .meta.keys[0], lexname: .doc_id, pos: .meta.pos, keys: .meta.keys, terms: .meta.terms | map(gsub(" "; "_")), definition: .text}' > dict.json
+```
 
 * Backend
 
