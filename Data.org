@@ -108,6 +108,7 @@ mongoimport --drop --db=sensetion --collection=wordnet30 --file=wordnet30.json
 mongoimport --db=sensetion --collection=glosstag --file=glosstag.json
 #+END_SRC
 
+The Emacs must be closed/reopened after DB was changed.
 
 ** Backup from the backend
 
