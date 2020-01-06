@@ -99,6 +99,8 @@ colours indicate confidence in the annotation.
 
 You can navigate through annotatable tokens with =<= and =>=.
 
+You can call a menu with =s=.
+
 If you wish to sense-tag a token, press =/= on it. You may select one
 or many senses -- or no sense at all -- by pressing the appropriate
 keyboard key. Senses which are already selected are prefixed by a plus
