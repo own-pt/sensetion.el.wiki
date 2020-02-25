@@ -57,3 +57,10 @@ using =sensetion.el=, you must make sure that:
 See the [[Data]] page to see how to generate data for and insert data in
 the backend.
 
+In MacOS, MongoDB can be installed with homebrew and started with 
+
+```
+brew services restart mongodb-community
+```
+
+
